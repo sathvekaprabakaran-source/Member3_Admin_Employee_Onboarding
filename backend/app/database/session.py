@@ -6,7 +6,16 @@ from sqlalchemy.orm import DeclarativeBase, sessionmaker
 from app.core.config import settings
 
 
+def _normalize_db_url(url: str) -> str:
+    if url.startswith("postgres://"):
+        return "postgresql+psycopg2://" + url[len("postgres://"):]
+    if url.startswith("postgresql://") and "+psycopg" not in url:
+        return "postgresql+psycopg2://" + url[len("postgresql://"):]
+    return url
+
+
 def _make_engine(url: str):
+    url = _normalize_db_url(url)
     connect_args = {}
     if url.startswith("sqlite"):
         connect_args["check_same_thread"] = False
