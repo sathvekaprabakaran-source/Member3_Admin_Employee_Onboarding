@@ -1,0 +1,24 @@
+# Environment / secrets
+.env
+*.env
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+*.db
+
+# Node
+node_modules/
+dist/
+build/
+
+# Storage generated runtime files
+backend/storage/documents/*
+backend/storage/offers/*
+!backend/storage/documents/.gitkeep
+!backend/storage/offers/.gitkeep
+backend/tests/test_storage/
